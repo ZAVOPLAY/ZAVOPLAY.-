@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZAVOPLAY - Apps & Games</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f5;font-family:Arial;color:#222}
+header{background:#d71920;color:white;padding:20px;font-size:25px;font-weight:bold}
+.search{padding:15px}
+input{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px}
+nav{display:flex;gap:10px;padding:0 15px;overflow:auto}
+nav button{border:0;background:white;padding:11px 18px;border-radius:20px}
+main{padding:15px}
+h3{margin-top:25px}
+.card{background:white;padding:15px;border-radius:15px;margin:12px 0}
+.card button{background:#d71920;color:white;border:0;padding:10px 20px;border-radius:20px}
+footer{text-align:center;padding:25px;color:#888}
+</style>
+</head>
+<body>
+<header>🔴 ZAVOPLAY</header>
+<div class="search">
+<input id="search" placeholder="Cari game dan aplikasi..." oninput="cari()">
+</div>
+<nav>
+<button onclick="filter('Semua')">Semua</button>
+<button onclick="filter('Game')">Game</button>
+<button onclick="filter('Aplikasi')">Aplikasi</button>
+</nav>
+<main>
+<h3>🔥 Aplikasi & Game</h3>
+<div id="daftar"></div>
+</main>
+<footer>ZAVOPLAY © 2026</footer>
+<script>
+let apps=[
+{nama:"Game Adventure",jenis:"Game"},
+{nama:"Tools Pro",jenis:"Aplikasi"},
+{nama:"My Football Game",jenis:"Game"}
+];
+function tampil(data){
+document.getElementById("daftar").innerHTML=data.map(a=>
+`<div class="card"><h3>${a.nama}</h3>
+<p>${a.jenis}</p><button>Detail</button></div>`
+).join("");
+}
+function cari(){
+let q=document.getElementById("search").value.toLowerCase();
+tampil(apps.filter(a=>a.nama.toLowerCase().includes(q)));
+}
+function filter(j){
+tampil(j==="Semua"?apps:apps.filter(a=>a.jenis===j));
+}
+tampil(apps);
+</script>
+</body>
+</html>
